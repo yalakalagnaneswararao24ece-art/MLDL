@@ -64,7 +64,6 @@ print(df[["Name", "Marks"]])
 
 import pandas as pd
 
-# Create student dataset
 data = {
     "Name": ["Ravi", "Anu", "Kiran", "Priya", "Sai"],
     "Marks": [85, 78, 92, 75, 88]
@@ -72,10 +71,8 @@ data = {
 
 df = pd.DataFrame(data)
 
-# Save CSV file
 df.to_csv("students.csv", index=False)
 
-# Load CSV file
 df = pd.read_csv("students.csv")
 
 print(df)
@@ -106,7 +103,6 @@ import pandas as pd
 
 df = pd.read_csv("students.csv")
 
-# Marks greater than 80
 result = df[df["Marks"] > 80]
 
 print(result)
@@ -115,14 +111,12 @@ import pandas as pd
 
 df = pd.read_csv("students.csv")
 
-# Sort marks in descending order
 result = df.sort_values(by="Marks", ascending=False)
 
 print(result)
 
 import pandas as pd
 
-# Create dataset with missing values
 data = {
     "Name": ["Ravi", "Anu", None, "Priya", "Sai"],
     "Marks": [85, None, 92, 75, None],
@@ -133,7 +127,6 @@ df = pd.DataFrame(data)
 
 print(df)
 
-# Count missing values
 print("Missing values:")
 print(df.isnull().sum())
 
@@ -147,12 +140,10 @@ data = {
 
 df = pd.DataFrame(data)
 
-# Replace numerical missing values
 df["Marks"] = df["Marks"].fillna(df["Marks"].mean())
 
 df["Age"] = df["Age"].fillna(df["Age"].median())
 
-# Replace categorical missing values
 df["Name"] = df["Name"].fillna(df["Name"].mode()[0])
 
 print(df)
@@ -169,11 +160,9 @@ data = {
 
 df = pd.DataFrame(data)
 
-# Identify duplicates
 print("Duplicate rows:")
 print(df[df.duplicated()])
 
-# Remove duplicates
 df = df.drop_duplicates()
 
 print("After removing duplicates:")
@@ -189,7 +178,6 @@ data = {
 
 df = pd.DataFrame(data)
 
-# Save and load dataset
 df.to_csv("student_data.csv", index=False)
 df = pd.read_csv("student_data.csv")
 
@@ -211,14 +199,12 @@ data = {
 
 df = pd.DataFrame(data)
 
-# Average marks department-wise
 result = df.groupby("Department")["Marks"].mean()
 
 print(result)
 
 import pandas as pd
 
-# Create sample CSV file
 data = {
     "Name": ["Ravi", "Anu", "Kiran", "Ravi", None],
     "Marks": [85, None, 92, 85, 75],
@@ -228,10 +214,8 @@ data = {
 df = pd.DataFrame(data)
 df.to_csv("original.csv", index=False)
 
-# 1. Load CSV file
 df = pd.read_csv("original.csv")
 
-# 2. Inspect dataset
 print("Original data:")
 print(df)
 
@@ -239,21 +223,17 @@ print("Dataset shape:", df.shape)
 print("Data types:")
 print(df.dtypes)
 
-# 3. Identify missing values
 print("Missing values:")
 print(df.isnull().sum())
 
-# 4. Remove duplicates
 df = df.drop_duplicates()
 
-# 5. Clean missing values
 df["Marks"] = df["Marks"].fillna(df["Marks"].mean())
 
 df["Name"] = df["Name"].fillna(df["Name"].mode()[0])
 
 df["City"] = df["City"].fillna(df["City"].mode()[0])
 
-# 6. Export cleaned dataset
 df.to_csv("cleaned.csv", index=False)
 
 print("Cleaned data:")
